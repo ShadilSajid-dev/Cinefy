@@ -1,8 +1,13 @@
 from django.shortcuts import render,redirect,HttpResponse
 from .service import fetch_movie_data
 from .import models
+from django.shortcuts import render
+
 def home(request):
-    return render(request, 'index.html')
+    if "username" in request.session:  # Check if session exists
+        return render(request, "index.html", {"username": request.session["username"]})
+    return render(request, "index.html")
+
 def main(request):
     return render(request, 'main.html')
 def test(request):

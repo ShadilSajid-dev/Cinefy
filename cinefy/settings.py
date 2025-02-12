@@ -47,13 +47,14 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',  # Ensure this is included
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 ROOT_URLCONF = 'cinefy.urls'
 
@@ -78,7 +79,9 @@ WSGI_APPLICATION = 'cinefy.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
+# settings.py
 
+# Database settings
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -86,6 +89,19 @@ DATABASES = {
     }
 }
 
+# Session settings (place this outside DATABASES)
+SESSION_ENGINE = "django.contrib.sessions.backends.db"  # Store sessions in the database
+SESSION_COOKIE_AGE = 1209600  # Session expires in 2 weeks (14 days)
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False  # Keep session active after closing browser
+SESSION_SAVE_EVERY_REQUEST = True  # Optional: Refresh session expiry on each request
+# Ensure JavaScript can't access session cookies
+SESSION_COOKIE_HTTPONLY = True  
+
+# ⚠️ Ensure secure cookies are OFF for development
+SESSION_COOKIE_SECURE = False  
+
+# ✅ Allow cookies across different domains (for localhost issues)
+SESSION_COOKIE_SAMESITE = "None"
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
