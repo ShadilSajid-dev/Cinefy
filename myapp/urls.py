@@ -21,4 +21,5 @@ urlpatterns = [
     path('login/',views.login,name='Login_Page'),
     path('profile/',views.profile,name='profile'),
     path('update/',views.update,name='update'),
+    path('logout/',views.logout,name='logout'),
 ]

@@ -98,4 +98,7 @@ def update(request):
             return HttpResponse(alert)
     else:
         return redirect('login')
-        
+def logout(request):
+    if 'email' in request.session:
+        del request.session['email']
+    return redirect('home')

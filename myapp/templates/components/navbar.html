@@ -1,5 +1,64 @@
 {% load static %}
 <header class="ht-header">
+	<style>
+		/* Full-screen dark background */
+.popup-container {
+    display: none;  /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Transparent black overlay */
+    justify-content: center;
+    align-items: center;
+    z-index: 999;  /* Ensure it appears on top */
+}
+
+/* Centered popup box */
+.popup-content {
+    background: white;
+	color:black;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    min-width: 300px;
+}
+.popup-content p {
+	color: black;
+}
+
+/* Button container */
+.popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Style buttons */
+.popup-content button {
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Yes Button */
+.popup-content button:first-child {
+    background: #ff4444;
+    color: white;
+}
+
+/* No Button */
+.popup-content button:last-child {
+    background: #ccc;
+    color: black;
+}
+
+	</style>
 	<div class="container">
 		<nav class="navbar navbar-default navbar-custom">
 				<!-- Brand and toggle get grouped for better mobile display -->
@@ -56,7 +115,7 @@
 							<ul class="dropdown-menu level1">
 								<li><a href="userfavoritegrid.html">user favorite grid</a></li>
 								<li><a href="userfavoritelist.html">user favorite list</a></li>
-								<li><a href="userprofile.html">user profile</a></li>
+								<li><a href="profile.html">user profile</a></li>
 								<li class="it-last"><a href="userrate.html">user rate</a></li>
 							</ul>
 						</li>
@@ -75,9 +134,20 @@
 						<li><a href="#">Help</a></li>
 						<li><a href="/profile/">profile</a></li>
 						<!-- <li class="loginLink"><a href="">LOG In</a></li> -->
-						 
-						<li class="loginLink"><a href="#">LOG In</a></li>
-						<li class="btn signupLink"><a href="#">sign up</a></li>
+  					   <!-- Logout Button -->
+						<li><a href="#" onclick="openLogoutPopup()">LOG OUT</a></li>
+
+<!-- Logout Confirmation Popup (Initially Hidden) -->
+<div id="logoutPopup" class="popup-container">
+    <div class="popup-content">
+        <p>Are you sure you want to log out?</p>
+        <div class="popup-buttons">
+            <button onclick="logoutUser()">Yes</button>
+            <button onclick="closeLogoutPopup()">No</button>
+        </div>
+    </div>
+</div>
+
 					</ul>
 				</div>
 			<!-- /.navbar-collapse -->
@@ -94,4 +164,20 @@
 			<!-- </form> -->
 	    </div>
 	</div>
+
+	<!-- logout script -->
+	<script>
+	function openLogoutPopup() {
+    document.getElementById("logoutPopup").style.display = "flex";  // Show popup
+	}
+
+function closeLogoutPopup() {
+    document.getElementById("logoutPopup").style.display = "none";  // Hide popup
+	}
+
+function logoutUser() {
+    window.location.href = "{% url 'logout' %}";  // Redirect to Django logout
+	}
+
+	</script>
 </header>
