@@ -10,10 +10,17 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
+
+
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+import os
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
 # Quick-start development settings - unsuitable for production
@@ -25,7 +32,8 @@ SECRET_KEY = 'django-insecure-_+w!)&e0c^^xbn0qao42@pa-5)j#t&le!@zv$gd2ho!tadj6cm
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
 
 #API
 OMDB_API_KEY = '877c9451'
@@ -43,7 +51,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'myapp',  # Add the myapp app to the list of installed apps
+    'rest_framework', 
+    
 ]
+
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -53,7 +65,14 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',  # REQUIRED
+    
 ]
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',  # Default Django authentication backend
+]
+
 
 
 ROOT_URLCONF = 'cinefy.urls'
@@ -90,12 +109,13 @@ DATABASES = {
 }
 
 # Session settings (place this outside DATABASES)
-SESSION_ENGINE = "django.contrib.sessions.backends.db"  # Store sessions in the database
-SESSION_COOKIE_AGE = 1209600  # Session expires in 2 weeks (14 days)
-SESSION_EXPIRE_AT_BROWSER_CLOSE = False  # Keep session active after closing browser
-SESSION_SAVE_EVERY_REQUEST = True  # Optional: Refresh session expiry on each request
-# Ensure JavaScript can't access session cookies
-SESSION_COOKIE_HTTPONLY = True  
+# Use database-backed sessions (default in Django)
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'  # REQUIRED
+SESSION_COOKIE_NAME = 'sessionid'
+SESSION_COOKIE_SECURE = False  # Set True if using HTTPS
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_AGE = 86400 
 
 # ⚠️ Ensure secure cookies are OFF for development
 SESSION_COOKIE_SECURE = False  
@@ -120,7 +140,10 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+AUTH_USER_MODEL ='myapp.Reg'
 
+SESSION_COOKIE_SAMESITE = 'Lax'  # Or 'None' if necessary, though 'None' requires Secure cookies
+SESSION_COOKIE_SECURE = False  # Set to False if you're not using HTTPS
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/

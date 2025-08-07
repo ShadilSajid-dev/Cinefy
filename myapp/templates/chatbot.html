@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('tesr\cinefy\cinefy\myapp\static\images\uploads\hero-bg.jpg') no-repeat; 
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .chat-container {
+            width: 100%;
+            height: 100vh;
+            background: url('tesr\cinefy\cinefy\myapp\static\images\uploads\hero-bg.jpg') no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
+        }
+
+        #chat-box {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(255, 218, 185, 0.9);
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(255, 140, 0, 0.2);
+        }
+
+        .message {
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-message {
+            background: #FF8C00;
+            color: white;
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .bot-message {
+            background: #A0522D;
+            color: white;
+            text-align: left;
+            margin-right: auto;
+        }
+
+        .movie-poster {
+            width: 50px;
+            height: 75px;
+            margin-right: 10px;
+            border-radius: 5px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #ffe4b5;
+            color: #333;
+            outline: none;
+            margin-top: 10px;
+        }
+        .movie-card-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.movie-card {
+    width: 150px;
+    background: rgba(255, 140, 0, 0.9); /* Orange background */
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card-poster {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.movie-card-info {
+    margin-top: 10px;
+    color: white;
+    font-weight: bold;
+}
+.movie-card-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.movie-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.movie-card {
+    width: 150px;
+    background: rgba(255, 140, 0, 0.9); /* Orange background */
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card-poster {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.movie-card-info {
+    margin-top: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div id="chat-box">
+            <p class="message bot-message">Hello! Describe a movie scene, and I'll recommend similar movies.</p>
+        </div>
+        <input type="text" id="user-input" placeholder="Type your movie description..." />
+    </div>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("user-input").addEventListener("keypress", function(event) {
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+            });
+        });
+    
+        function sendMessage() {
+    let userInput = document.getElementById("user-input").value;
+    if (!userInput.trim()) return;
+
+    let chatBox = document.getElementById("chat-box");
+    chatBox.innerHTML += `<p class="message user-message">${userInput}</p>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    fetch("/chatbot/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCookie("csrftoken")
+        },
+        body: "user_input=" + encodeURIComponent(userInput)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.movies) {
+            let moviesHTML = `<div class="movie-card-container">`;
+
+            data.movies.forEach(movie => {
+                if (!movie.id) {
+                    console.error("Missing movie ID for:", movie);
+                    return;
+                }
+                
+                let posterUrl = movie.poster && movie.poster !== "N/A" ? movie.poster : "/static/images/default_poster.jpg";
+                let movieDetailsUrl = `/movie/${movie.id}/`;  // Ensure movie.id is valid
+
+                moviesHTML += `
+                    <a href="${movieDetailsUrl}" class="movie-card-link">
+                        <div class="movie-card">
+                            <img class="movie-card-poster" src="${posterUrl}" alt="${movie.title}" onerror="this.onerror=null;this.src='/static/images/default_poster.jpg';">
+                            <div class="movie-card-info">
+                                <h3>${movie.title} (${movie.year})</h3>
+                            </div>
+                        </div>
+                    </a>`;
+            });
+
+            moviesHTML += `</div>`; // Close movie container
+            chatBox.innerHTML += moviesHTML;
+        } else {
+            chatBox.innerHTML += `<p class="message bot-message">${data.error}</p>`;
+        }
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+
+    document.getElementById("user-input").value = "";
+}
+
+    
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== "") {
+                let cookies = document.cookie.split(";");
+                for (let i = 0; i < cookies.length; i++) {
+                    let cookie = cookies[i].trim();
+                    if (cookie.startsWith(name + "=")) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+    document.addEventListener("DOMContentLoaded", function () {
+    let chatContainer = document.getElementById("chat-container");
+
+    // Restore previous chat messages from sessionStorage
+    let savedChat = sessionStorage.getItem("chatHistory");
+    if (savedChat) {
+        chatContainer.innerHTML = savedChat;
+    }
+
+    // Save chat history before leaving
+    document.querySelectorAll(".movie-link").forEach(movieLink => {
+        movieLink.addEventListener("click", function () {
+            sessionStorage.setItem("chatHistory", chatContainer.innerHTML);
+        });
+    });
+});
+document.addEventListener("DOMContentLoaded", function () {
+        let chatContainer = document.getElementById("chat-container");
+
+        // Restore previous chat messages from sessionStorage
+        let savedChat = sessionStorage.getItem("chatHistory");
+        if (savedChat) {
+            chatContainer.innerHTML = savedChat;
+        }
+
+        // Save chat history before leaving
+        document.querySelectorAll(".movie-link").forEach(movieLink => {
+            movieLink.addEventListener("click", function () {
+                sessionStorage.setItem("chatHistory", chatContainer.innerHTML);
+            });
+        });
+    });
+
+    </script>
+    
+</body>
+</html>

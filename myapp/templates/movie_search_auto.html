@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie List</title>
+    <style>
+        /* General body styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    margin: 20px;
+    font-size: 2.5em;
+}
+
+/* Container for all movie cards */
+.movie-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Individual movie card */
+.movie-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Hover effect for the cards */
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+/* Poster image for the movie */
+.movie-poster {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #ddd;
+}
+
+/* Movie info section */
+.movie-info {
+    padding: 15px;
+}
+
+/* Movie title */
+.movie-title {
+    font-size: 1.3em;
+    color: #333;
+    margin: 10px 0;
+}
+
+/* Year and type styling */
+.movie-year, .movie-type {
+    font-size: 1em;
+    color: #555;
+}
+
+    </style> <!-- Link to external CSS file -->
+</head>
+<body>
+    <h1>Popular Movies</h1>
+    <div class="movie-container">
+        {% for movie in movie_data %}
+            <!-- Wrap each individual movie card with an anchor tag -->
+            <a href="{% url 'movie_detail' imdb_id=movie.imdbID %}" class="movie-card-link">
+                <div class="movie-card">
+                    <img src="{{ movie.Poster }}" alt="{{ movie.Title }} poster" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">{{ movie.Title }}</h3>
+                        <p class="movie-year">Year: {{ movie.Year }}</p>
+                        <p class="movie-type">Type: {{ movie.Type }}</p>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist</title>
+    <style>
+        /* Full-page gradient background */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(to right, #141E30, #243B55);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 36px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Movie container */
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 20px;
+            max-width: 1200px;
+        }
+
+        /* Movie card with Glassmorphism effect */
+        .movie-card {
+            width: 220px;
+            border-radius: 12px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Movie poster */
+        .movie-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* No poster styling */
+        .no-poster {
+            font-size: 16px;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+        }
+
+        /* Movie title */
+        .movie-card h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 12px;
+            color: #fff;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* No movies message */
+        .no-movies {
+            text-align: center;
+            font-size: 22px;
+            color: #ddd;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Watchlist</h1>
+    <div class="movie-container">
+        {% if watchlist_movies %}
+            {% for item in watchlist_movies %}
+                <div class="movie-card">
+                    {% if item.movie.poster %}
+                        <img src="{{ item.movie.poster }}" alt="{{ item.movie.title }}">
+                    {% else %}
+                        <div class="no-poster">No poster available</div>
+                    {% endif %}
+                    <h2>{{ item.movie.title }}</h2>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-movies">No movies in Watchlist.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

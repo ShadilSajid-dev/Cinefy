@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie List</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        /* Search Container */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .search-container input[type="text"]:focus {
+            border-color: #5c9ded;
+            outline: none;
+        }
+
+        .search-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #5c9ded;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: #4a89c1;
+        }
+
+        /* Movie Grid */
+        .movie-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            justify-items: center;
+            margin-top: 30px;
+        }
+
+        .movie-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 200px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .movie-card h2 {
+            font-size: 1.2em;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .movie-card p {
+            color: #888;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .no-poster {
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .action-buttons a {
+            padding: 5px 10px;
+            font-size: 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .edit-button {
+            background-color: #ffb84d;
+            color: white;
+        }
+
+        .delete-button {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        /* No Movies Found */
+        .no-movies {
+            font-size: 18px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Black with transparency */
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+        }
+
+        .delete-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Movie Search</h1>
+
+<!-- Search Form -->
+<div class="search-container">
+    <form method="get" action="{% url 'movie_search_data' %}">
+        <input type="text" name="query" value="{{ query }}" placeholder="Search movies...">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- Movie List -->
+{% if movies %}
+    <div class="movie-container">
+        {% for movie in movies %}
+            <div class="movie-card">
+                {% if movie.poster and movie.poster != "N/A" %}
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                {% else %}
+                    <div class="no-poster">No poster available</div>
+                {% endif %}
+                <h2>{{ movie.title }} ({{ movie.year }})</h2>
+
+                <!-- Edit and Delete Buttons -->
+                <div class="action-buttons">
+                    <a href="{% url 'movie_edit' movie.id %}" class="edit-button">Edit</a>
+                    <a href="{% url 'delete_movie' movie.id %}" class="delete-button" onclick="showDeleteModal('{{ movie.id }}', '{{ movie.title }}')">Delete</a>
+                </div>
+
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="no-movies">No movies found.</p>
+{% endif %}
+
+
+
+<!-- Modal for Deleting Movie -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Are you sure you want to delete the movie "<span id="movieTitle"></span>"?</h2>
+        <div class="modal-buttons">
+            <button class="cancel-btn" id="cancelBtn">Cancel</button>
+            <button class="delete-btn" id="confirmDeleteBtn">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById("deleteModal");
+    const closeBtn = document.getElementsByClassName("close")[0];
+    const cancelBtn = document.getElementById("cancelBtn");
+    const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+    const movieTitleSpan = document.getElementById("movieTitle");
+    let movieIdToDelete = null;
+
+    function showDeleteModal(movieId, movieTitle) {
+        movieIdToDelete = movieId;
+        movieTitleSpan.textContent = movieTitle;
+        modal.style.display = "block";
+    }
+
+    // Close modal
+    closeBtn.onclick = function() {
+        modal.style.display = "none";
+    };
+
+    // Cancel delete
+    cancelBtn.onclick = function() {
+        modal.style.display = "none";
+    };
+
+    // Confirm delete (AJAX request)
+    confirmDeleteBtn.onclick = function() {
+        fetch(`/delete_movie/${movieIdToDelete}/`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}',  // Include CSRF token if using Django or similar
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Movie deleted successfully.");
+                window.location.reload(); // Reload the page to update the list
+            } else {
+                alert("An error occurred. Please try again.");
+            }
+        })
+        .catch(error => {
+            alert("An error occurred. Please try again.");
+            console.error('Error:', error);
+        });
+        modal.style.display = "none"; // Close the modal
+    };
+
+    // Close modal if user clicks outside of it
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    };
+</script>
+
+</body>
+</html>

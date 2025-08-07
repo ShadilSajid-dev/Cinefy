@@ -1,22 +1,24 @@
-{% extends 'components/base.html' %}
-{% load static %}
-{% block content %}
-    <!--preloading-->
-<style>
-.atag{
-  margin-bottom: 5px; /* Adjust this value as needed */
-}
-</style>
 
+{% load static %}
+<!--{% block content %}-->
+<header>
+    <link rel="stylesheet" href="{% static 'css/plugins.css' %}">
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!--<link rel="stylesheet" href="{% static 'css/newstyle.css' %}">-->
+</header>
+    <!--preloading-->
+
+<!--
 <div id="preloader">
     <img class="logo" src="{% static 'images/logo1.png' %}" alt="" width="119" height="58">
     <div id="status">
         <span></span>
         <span></span>
     </div>
-</div>
+</div> -->
 <!--end of preloading-->
 <!--login form popup-->
+<!--
 <div class="login-wrapper" id="login-content">
     <div class="login-content">
         <a href="#" class="close">x</a>
@@ -55,9 +57,10 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 <!--end of login form popup-->
 <!--signup form popup-->
+<!--
 <div class="login-wrapper"  id="signup-content">
     <div class="login-content">
         <a href="#" class="close">x</a>
@@ -93,7 +96,7 @@
            </div>
         </form>
     </div>
-</div>
+</div>-->
 <!--end of signup form popup-->
 
 <div class="page-single-2">
@@ -103,10 +106,10 @@
                 <a href="index-2.html" style="margin-bottom: 10px; height: 380px;">
                     <img class="md-logo" src="{% static 'images/uploads/err-img.png' %}" alt="">
                   </a>                  
-                <h1>Page not found</h1>
-                <a href="index-2.html" class="redbtn">go home</a>
+                <h1>Movie Not Found</h1>
+                <a href="/main/" class="redbtn">go home</a>
             </div>
         </div>
     </div>
 </div>
-{% endblock %}
+<!-- {% endblock %} -->

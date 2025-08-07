@@ -1,4 +1,4 @@
-import requests
+"""import requests
 from django.conf import settings
 def fetch_movie_data(title):
     url = settings.OMDB_API_URL
@@ -18,4 +18,4 @@ def fetch_movie_data(title):
 if __name__ == "__main__":
     title = input("Enter the movie title: ") 
     result = fetch_movie_data(title)
-    print(result)
+    print(result)"""

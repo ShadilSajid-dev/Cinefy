@@ -34,15 +34,14 @@
 {% block content%}
 
 <!-- END | Header -->
-
 <div class="hero user-hero">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12">
 				<div class="hero-ct">
 					<ul class="breadcumb">
-						<li class="active"><a href="#">Home</a></li>
-						<li> <span class="ion-ios-arrow-right"></span>Profile</li>
+						<li class="active"><a href="{% url 'main' %}">Home</a></li>
+						<li> <span class="ion-ios-arrow-right"></span><a href="{% url 'profile' %}">Profile</a></li>
 					</ul>
 				</div>
 			</div>
@@ -50,82 +49,70 @@
 	</div>
 </div>
 <div class="page-single">
-	<div class="container">
-		<div class="row ipad-width">
-			<div class="col-md-3 col-sm-12 col-xs-12">
-				<div class="user-information">
-					<div class="user-img">
-						<a href="#"><img src="images/uploads/user-img.png" alt=""><br></a>
-						<a href="#" class="redbtn">Change avatar</a>
-					</div>
-					<div class="user-fav">
-						<p>Account Details</p>
-						<ul>
-							<li  class="active"><a href="userprofile.html">Profile</a></li>
-							<li><a href="userfavoritelist.html">Favorite movies</a></li>
-							<li><a href="userrate.html">Rated movies</a></li>
-						</ul>
-					</div>
-					<div class="user-fav">
-						<p>Others</p>
-						<ul>
-							<li><a href="#">Change password</a></li>
-							<li><a href="#">Log out</a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div class="col-md-9 col-sm-12 col-xs-12">
-				<div class="form-style-1 user-pro" action="#">
-					<h4>Profile Details</h4>
-					<div class="row">
-						<div class="col-md-6 form-it">
-							<label>Username</label>
-							<p><strong>{{ prf.username }}</strong></p>
-						</div>
-						<div class="col-md-6 form-it">
-							<label>Email</label>
-							<p><strong>{{ prf.email }}</strong></p>
-						</div>
-					</div>
-					<form action="#" class="password">
-						<h4>02. Change password</h4>
-						<div class="row">
-							<div class="col-md-6 form-it">
-								<label>Old Password</label>
-								<input type="text" placeholder="**********">
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-6 form-it">
-								<label>New Password</label>
-								<input type="text" placeholder="***************">
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-6 form-it">
-								<label>Confirm New Password</label>
-								<input type="text" placeholder="*************** ">
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-2">
-								<input class="submit" type="submit" value="change">
-							</div>
-						</div>	
-					</form>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="container">
+        <div class="row ipad-width">
+            <div class="col-md-3 col-sm-12 col-xs-12">
+                <div class="user-information">
+                    <div class="user-fav">
+                        <p>Account Details</p>
+                        <ul>
+                            <li class="active"><a href="{% url 'user_profile' %}">Profile</a></li>
+                            <li><a href="/watchlist/">Watchlist</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9 col-sm-12 col-xs-12">
+                <div class="form-style-1 user-pro">
+                    <h4>Profile Details</h4>
+                    <div class="row">
+                        <div class="col-md-6 form-it">
+                            <label>Username</label>
+                            <p><strong>{{ prf.username }}</strong></p>
+                        </div>
+                        <div class="col-md-6 form-it">
+                            <label>Email</label>
+                            <p><strong>{{ prf.email }}</strong></p>
+                        </div>
+                    </div>
+                    <form action="{% url 'changepassword' %}" method="POST" class="password">
+                        {% csrf_token %}
+                        <h4>Change password</h4>
+                        <div class="row">
+                            <div class="col-md-6 form-it">
+                                <label>Old Password</label>
+                                <input type="password" name="old_password" placeholder="**********" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-it">
+                                <label>New Password</label>
+                                <input type="password" name="new_password" placeholder="***************" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-it">
+                                <label>Confirm New Password</label>
+                                <input type="password" name="confirm_new_password" placeholder="***************" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <input class="submit" type="submit" value="Change">
+                            </div>
+                        </div>    
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
+
 
 <script src="{% static 'js/jquery.js' %}"></script>
 <script src="{% static 'js/plugins.js' %}"></script>
 <script src="{% static 'js/plugins2.js' %}"></script>
 <script src="{% static 'js/custom.js' %}"></script>
 </body>
-
-<!-- userprofile14:04-->
 </html>

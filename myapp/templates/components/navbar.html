@@ -57,6 +57,92 @@
     background: #ccc;
     color: black;
 }
+.top-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 700px; /* Adjust width */
+    background: transparent; /* Ensure no dark background */
+    margin: 10px auto;
+    position: relative;
+    border: none;
+}
+
+.top-search input {
+    width: 100%;
+    padding: 14px 300px;
+    font-size: 18px;
+    background: #2c3e50;
+    color: #ffffff;
+    border: none;
+    border-radius: 35px;
+    outline: none;
+    border: none;
+    padding-right: 50px; /* Space for button */
+}
+
+.top-search input:focus {
+    border-color: #3498db;
+    box-shadow: 0px 0px 12px rgba(52, 152, 219, 0.7);
+    background:red;
+    color: #ffffff;
+}
+
+/* Fix button alignment */
+.top-search button {
+    position: absolute;
+    right: 50px; /* Position inside the search bar */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.top-search button i {
+    font-size: 16px;
+    color: white;
+}
+
+.top-search button:hover {
+    background-color: #e84118;
+}
+
+@media (max-width: 768px) {
+    .top-search {
+        width: 90%;
+    }
+}
+   /* Keyframes for bounce effect */
+   @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Apply animation to the image */
+        a img {
+            width: 200px;
+            animation: bounce 1s infinite ease-in-out;
+        }
+        .clickable-image {
+    display: inline-block; /* Ensures only the image is clickable */
+    width: auto; /* Ensures no extra clickable area */
+}
+
+.clickable-image img {
+    display: block; /* Removes extra space under the image */
+    width: 100px; /* Adjust image size as needed */
+}
 
 	</style>
 	<div class="container">
@@ -71,7 +157,7 @@
 							<span></span>
 						</div>
 				    </div>
-				    <a href="index-2.html"><img class="logo" src="{% static 'images/uploads/logo-main.png' %}" alt="" width="119" height="58"></a>
+				    <img class="logo" src="{% static 'images/uploads/logo-main.png' %}" alt="" width="119" height="58">
 			    </div>
 				<!-- Collect the nav links, forms, and other content for toggling -->
 				<div class="collapse navbar-collapse flex-parent" id="bs-example-navbar-collapse-1">
@@ -81,88 +167,42 @@
 						</li>
 						<li class="dropdown first">
 						</li>
-						<li class="dropdown first">
-							<a class="btn btn-default dropdown-toggle lv1" data-toggle="dropdown" data-hover="dropdown">
-							movies<i class="fa fa-angle-down" aria-hidden="true"></i>
-							</a>
-							<ul class="dropdown-menu level1">
-								<li class="dropdown">
-									<a href="#" class="dropdown-toggle" data-toggle="dropdown" >Movie grid<i class="ion-ios-arrow-forward"></i></a>
-									<ul class="dropdown-menu level2">
-										<li><a href="moviegrid.html">Movie grid</a></li>
-										<li><a href="moviegridfw.html">movie grid full width</a></li>
-									</ul>
-								</li>			
-								<li><a href="movielist.html">Movie list</a></li>
-								<li class="it-last"><a href="seriessingle.html">Series single</a></li>
-							</ul>
-						</li>
-						<li class="dropdown first">
-							<a class="btn btn-default dropdown-toggle lv1" data-toggle="dropdown" data-hover="dropdown">
-							celebrities <i class="fa fa-angle-down" aria-hidden="true"></i>
-							</a>
-							<ul class="dropdown-menu level1">
-								<li><a href="celebritygrid01.html">celebrity grid 01</a></li>
-								<li><a href="celebritygrid02.html">celebrity grid 02 </a></li>
-								<li><a href="celebritylist.html">celebrity list</a></li>
-								<li class="it-last"><a href="celebritysingle.html">celebrity single</a></li>
-							</ul>
-						</li>
-						<li class="dropdown first">
-							<a class="btn btn-default dropdown-toggle lv1" data-toggle="dropdown" data-hover="dropdown">
-							community <i class="fa fa-angle-down" aria-hidden="true"></i>
-							</a>
-							<ul class="dropdown-menu level1">
-								<li><a href="userfavoritegrid.html">user favorite grid</a></li>
-								<li><a href="userfavoritelist.html">user favorite list</a></li>
-								<li><a href="profile.html">user profile</a></li>
-								<li class="it-last"><a href="userrate.html">user rate</a></li>
-							</ul>
-						</li>
+						
 					</ul>
 					<ul class="nav navbar-nav flex-child-menu menu-right">
 						<li class="dropdown first">
-							<a class="btn btn-default dropdown-toggle lv1" data-toggle="dropdown" data-hover="dropdown">
-							pages <i class="fa fa-angle-down" aria-hidden="true"></i>
-							</a>
-							<ul class="dropdown-menu level1">
-								<li><a href="landing.html">Landing</a></li>
-								<li><a href="404.html">404 Page</a></li>
-								<li class="it-last"><a href="comingsoon.html">Coming soon</a></li>
-							</ul>
 						</li>                
 						<li><a href="#">Help</a></li>
 						<li><a href="/profile/">profile</a></li>
-						<!-- <li class="loginLink"><a href="">LOG In</a></li> -->
-  					   <!-- Logout Button -->
+                        <li><a href="/watchlist/">Watchlist</a></li>
+                        <li>
+                            <a href="/chatbot/">
+                                <img src="{% static 'images/uploads/wall-e-waving-unscreen.gif' %}" alt="Bouncing Image">
+                            </a>
+                        </li>
+                        
 						<li><a href="#" onclick="openLogoutPopup()">LOG OUT</a></li>
-
-<!-- Logout Confirmation Popup (Initially Hidden) -->
-<div id="logoutPopup" class="popup-container">
-    <div class="popup-content">
-        <p>Are you sure you want to log out?</p>
-        <div class="popup-buttons">
-            <button onclick="logoutUser()">Yes</button>
-            <button onclick="closeLogoutPopup()">No</button>
-        </div>
-    </div>
-</div>
-
 					</ul>
 				</div>
 			<!-- /.navbar-collapse -->
+			<div id="logoutPopup" class="popup-container">
+				<div class="popup-content">
+					<p>Are you sure you want to log out?</p>
+					<div class="popup-buttons">
+						<button onclick="logoutUser()">Yes</button>
+						<button onclick="closeLogoutPopup()">No</button>
+					</div>
+				</div>
+			</div>
 	    </nav>
 	    
 	    <!-- top search form -->
 	    <div class="top-search">
-			<!-- <form action="{% url 'movie_search' %}" method="post"> -->
-				<select>
-					<option value="united">TV show</option>
-					<option value="saab">Others</option>
-				</select>
-				<input type="text" placeholder="Search for a movie, TV Show or celebrity that you are looking for" name="q">
-			<!-- </form> -->
-	    </div>
+            <form id="searchForm" action="{% url 'movie_search' %}" method="get">
+                <input type="text" id="searchInput" placeholder="" name="q">
+                <button type="submit">Search</button>
+            </form>
+        </div>
 	</div>
 
 	<!-- logout script -->
@@ -179,5 +219,15 @@ function logoutUser() {
     window.location.href = "{% url 'logout' %}";  // Redirect to Django logout
 	}
 
+    document.getElementById("searchForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Prevent default form submission
+        let query = document.getElementById("searchInput").value.trim();
+        if (query !== "") {
+            window.location.href = "{% url 'movie_search' %}?q=" + encodeURIComponent(query);
+        }
+    });
+
 	</script>
+	
+<!-- Logout Confirmation Popup (Initially Hidden) -->
 </header>
